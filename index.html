@@ -564,5 +564,28 @@ section{scroll-margin-top:64px}
 .offer,.btn-wa,.dot{animation:none!important}
 .grid>*:hover{transform:translateY(-3px)}
 </style>
+
+<style id="sc-fix-layer">
+.offer{margin-top:20px!important}
+#scTrust{margin-bottom:4px}
+#scMap{width:100%;height:340px;border:0;border-radius:16px;margin-top:16px;box-shadow:0 8px 22px rgba(13,71,161,.12)}
+.sc-mapbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+</style>
+<script>
+(function(){
+ var visit=document.querySelector('#visit .visit')||document.getElementById('visit');
+ if(visit&&!document.getElementById('scMap')){
+  var f=document.createElement('iframe');f.id='scMap';f.loading='lazy';f.title='Solution Center CSC Khetko — Google Map';
+  f.src='https://www.google.com/maps?q='+encodeURIComponent('Solution Center CSC Khetko Pragya Kendra 829113')+'&output=embed';
+  visit.appendChild(f);
+  var d=document.createElement('div');d.className='sc-mapbtns';
+  d.innerHTML='<a class="btn btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Solution Center CSC Khetko 829113')+'">Google Par Sab Review Dekhein</a>'
+   +'<a class="btn btn-wa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Solution Center CSC Khetko 829113')+'">Review Dein</a>';
+  visit.appendChild(d);
+ }
+ var sub=document.querySelector('#reviews .sec-sub');
+ if(sub)sub.textContent='Neeche kuch grahakon ki raay hai. Sab review aur naye review Google Map wale hisse me live dikhenge.';
+})();
+</script>
 </body>
 </html>
