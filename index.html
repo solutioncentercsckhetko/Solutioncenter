@@ -821,5 +821,54 @@ section.wrap{box-shadow:none;border-radius:0;border-top:8px solid #f1f3f4;margin
  }
 })();
 </script>
+
+<style id="sc-cover2-css">
+#scCoverWrap{position:relative;width:calc(100% + 40px);margin:0 -20px 16px;height:260px;overflow:hidden;background:#202124;border-radius:0 0 18px 18px}
+#scCoverWrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease;transform:scale(1.02)}
+#scCoverWrap img.on{opacity:1;animation:scKen 6s ease forwards}
+@keyframes scKen{from{transform:scale(1.02)}to{transform:scale(1.10)}}
+#scCoverWrap::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.62));pointer-events:none}
+#scCoverText{position:absolute;left:18px;bottom:16px;z-index:2;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+#scCoverText b{display:block;font-size:21px}
+#scCoverText span{font-size:13.5px;opacity:.95}
+#scDots{position:absolute;right:16px;bottom:16px;z-index:2;display:flex;gap:6px}
+#scDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);transition:.3s;cursor:pointer}
+#scDots i.on{background:#fff;transform:scale(1.25)}
+#scCover{display:none!important}
+@media(max-width:640px){#scCoverWrap{height:205px}}
+@media(prefers-reduced-motion:reduce){#scCoverWrap img{animation:none!important;transition:none}}
+</style>
+<script id="sc-cover2">
+(function(){
+ var hero=document.querySelector('.hero');if(!hero||!window.GALLERY||!GALLERY.length)return;
+ if(document.getElementById('scCoverWrap'))return;
+ var wrap=document.createElement('div');wrap.id='scCoverWrap';
+ var imgs=GALLERY.slice(0,6).map(function(u,i){
+  var im=document.createElement('img');im.src=u;im.alt='Solution Center CSC Khetko photo '+(i+1);
+  if(i===0)im.className='on';im.loading=i?'lazy':'eager';
+  im.addEventListener('error',function(){im.remove()});
+  wrap.appendChild(im);return im;
+ });
+ var txt=document.createElement('div');txt.id='scCoverText';
+ txt.innerHTML='<b>Solution Center CSC Khetko</b><span>Pragya Kendra • Khetko, Jharkhand 829113</span>';
+ wrap.appendChild(txt);
+ var dots=document.createElement('div');dots.id='scDots';wrap.appendChild(dots);
+ hero.insertBefore(wrap,hero.firstChild);
+ var cur=0,timer=null;
+ function live(){return imgs.filter(function(im){return im.isConnected})}
+ function show(n){
+  var list=live();if(!list.length)return;
+  cur=((n%list.length)+list.length)%list.length;
+  list.forEach(function(im,i){im.classList.toggle('on',i===cur)});
+  dots.innerHTML=list.map(function(_,i){return '<i data-i="'+i+'"'+(i===cur?' class="on"':'')+'></i>'}).join('');
+ }
+ function play(){stop();timer=setInterval(function(){show(cur+1)},4200)}
+ function stop(){if(timer)clearInterval(timer)}
+ dots.addEventListener('click',function(e){if(e.target.dataset.i!=null){show(+e.target.dataset.i);play()}});
+ wrap.addEventListener('mouseenter',stop);wrap.addEventListener('mouseleave',play);
+ wrap.addEventListener('touchstart',stop,{passive:true});wrap.addEventListener('touchend',play,{passive:true});
+ show(0);play();
+})();
+</script>
 </body>
 </html>
