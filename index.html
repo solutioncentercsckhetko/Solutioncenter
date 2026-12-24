@@ -235,6 +235,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13.5px;paddi
  </div>
 </div>
 
+<script id="sc-baked">window.SC_BAKED=null;</script>
 <script>
 var DEFAULTS={offer:'Center par 10% ki chhoot chal rahi hai',heroLine:'Khetko me sab online aur sarkari kaam yahin hota hai. Aaiye, baithiye, kaam karwaiye.',announce:'',phone:'8757633135',openTime:'08:30',closeTime:'20:00'};
 var SERVICES=[
@@ -274,8 +275,12 @@ function cleanSettings(v){
  return out;
 }
 function loadSettings(){
- try{return cleanSettings(JSON.parse(localStorage.getItem('sc_site_settings')||'null'))}
- catch(e){return cleanSettings(null)}
+ var baked=(window.SC_BAKED&&window.SC_BAKED.settings)?window.SC_BAKED.settings:null;
+ try{
+  var local=JSON.parse(localStorage.getItem('sc_site_settings')||'null');
+  if(baked&&(!local||(window.SC_BAKED.savedAt||0)>=(local._savedAt||0)))return cleanSettings(baked);
+  return cleanSettings(local||baked);
+ }catch(e){return cleanSettings(baked)}
 }
 function fmtTime(t){
  var p=String(t).split(':'),h=Number(p[0]);
@@ -328,7 +333,7 @@ function pinHash(pin){
  var h2=0;for(var j=str.length-1;j>=0;j--)h2=((h2*33)^str.charCodeAt(j))>>>0;
  return 'h'+h.toString(36)+'.'+h2.toString(36);
 }
-function storedPinHash(){try{return localStorage.getItem('sc_admin_pin_hash')||''}catch(e){return ''}}
+function storedPinHash(){try{return localStorage.getItem('sc_admin_pin_hash')||((window.SC_BAKED&&window.SC_BAKED.pinHash)||'')}catch(e){return (window.SC_BAKED&&window.SC_BAKED.pinHash)||''}}
 function validPin(pin){return /^\d{4,6}$/.test(String(pin||''))}
 function checkPin(pin){
  var stored=storedPinHash();
@@ -393,7 +398,7 @@ function saveSettings(){
   openTime:readTime('open'),
   closeTime:readTime('close')
  });
- try{localStorage.setItem('sc_site_settings',JSON.stringify(s))}
+ s._savedAt=Date.now();try{localStorage.setItem('sc_site_settings',JSON.stringify(s))}
  catch(e){adminMsg('adminErr','Save nahi ho paya, browser ki jagah bhari ho sakti hai.');return}
  applySettings();
  $('adminErr').style.display='none';
@@ -659,6 +664,44 @@ footer{max-width:960px;margin:0 auto}
  if(h&&h.textContent.indexOf('tez, surakshit')>-1)h.textContent='Khetko me sab online aur sarkari kaam yahin hota hai. Aaiye, baithiye, kaam karwaiye.';
  var o=document.getElementById('offerText');
  if(o&&o.textContent.indexOf('10% OFF')>-1)o.textContent='Center par 10% ki chhoot chal rahi hai';
+})();
+</script>
+
+<script id="sc-export-layer">
+(function(){
+ function bakedNow(){
+  var pin='';try{pin=localStorage.getItem('sc_admin_pin_hash')||''}catch(e){}
+  if(!pin&&window.SC_BAKED)pin=window.SC_BAKED.pinHash||'';
+  var s=loadSettings();s._savedAt=Date.now();
+  return {pinHash:pin,settings:s,savedAt:s._savedAt};
+ }
+ window.scExportSite=function(){
+  var data=bakedNow();
+  if(!data.pinHash){alert('Pehle PIN banao, phir ye button dabao.');return}
+  var clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.modal').forEach(function(m){m.classList.remove('open')});
+  clone.querySelectorAll('input,textarea').forEach(function(i){i.removeAttribute('value');if(i.tagName==='TEXTAREA')i.textContent=''});
+  var old=clone.querySelector('#sc-baked');
+  var tag='<scr'+'ipt id="sc-baked">window.SC_BAKED='+JSON.stringify(data).replace(/</g,'\u003c')+';</scr'+'ipt>';
+  var html='<!DOCTYPE html>\n'+clone.outerHTML;
+  if(old)html=html.replace(/<script id="sc-baked">[\s\S]*?<\/script>/,tag);
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='index.html';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  alert('index.html download ho gayi. Ise GitHub me purani file ki jagah daal kar commit kar do. Phir har browser me wahi PIN aur wahi setting dikhegi.');
+ };
+ var panel=document.querySelector('#adminModal .sheet');
+ if(panel&&!document.getElementById('scExportBtn')){
+  var b=document.createElement('button');b.id='scExportBtn';b.type='button';b.className='btn btn-save';
+  b.textContent='Sab Jagah Save Karo — File Download';
+  b.addEventListener('click',window.scExportSite);
+  var note=document.createElement('p');note.className='note';
+  note.textContent='PIN aur setting har browser me ek jaisi rakhne ke liye: pehle upar Save dabao, phir ye button dabakar file download karo aur GitHub me purani index.html ki jagah daal do. Ek baar ho gaya to kisi bhi browser me PIN banane ka option nahi aayega, wahi PIN chalega.';
+  panel.appendChild(b);panel.appendChild(note);
+ }
+ var oldNote=document.querySelector('#adminModal .note');
+ if(oldNote)oldNote.textContent='Yahan badli hui cheezein is browser me turant dikhti hain. Sab grahakon ko dikhane ke liye neeche wala "Sab Jagah Save Karo" button dabakar file GitHub me daal do.';
 })();
 </script>
 </body>
