@@ -477,5 +477,84 @@ html{scroll-behavior:smooth}
  }else{els.forEach(function(el){el.classList.add('sc-in')})}
 })();
 </script>
+
+<style id="sc-smooth-layer">
+#scProgress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#f97316,#14b8a6);z-index:999;transition:width .1s linear}
+#scNav{position:sticky;top:0;z-index:90;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 18px rgba(13,71,161,.10);scrollbar-width:none}
+#scNav::-webkit-scrollbar{display:none}
+#scNav a{flex:0 0 auto;text-decoration:none;font-weight:700;color:#0d47a1;background:#e3f2fd;padding:8px 16px;border-radius:999px;transition:.25s}
+#scNav a.on,#scNav a:hover{background:#0d47a1;color:#fff;transform:translateY(-1px)}
+#scTrust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:980px;margin:18px auto 0;padding:0 16px}
+#scTrust div{background:#fff;border-radius:16px;padding:14px 6px;text-align:center;box-shadow:0 8px 22px rgba(13,71,161,.10)}
+#scTrust b{display:block;font-size:24px;color:#0d47a1}
+#scTrust span{font-size:13px;color:#555}
+#scSearch{width:100%;max-width:560px;display:block;margin:0 auto 16px;padding:13px 18px;border:2px solid #bbdefb;border-radius:999px;font-size:16px;outline:none;transition:.25s;background:#fff}
+#scSearch:focus{border-color:#0d47a1;box-shadow:0 0 0 4px rgba(13,71,161,.12)}
+.gal img{opacity:0;transition:opacity .6s ease,transform .45s ease}
+.gal img.sc-loaded{opacity:1}
+.gal>*{cursor:zoom-in}
+#scLight{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px}
+#scLight.open{display:flex}
+#scLight img{max-width:100%;max-height:88vh;border-radius:16px;animation:scZoom .3s ease}
+@keyframes scZoom{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+#scLight button{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;font-size:22px;background:#fff;cursor:pointer}
+.sc-faq{max-width:760px;margin:0 auto}
+.sc-faq details{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0;box-shadow:0 6px 18px rgba(13,71,161,.08)}
+.sc-faq summary{font-weight:700;color:#0d47a1;cursor:pointer;list-style:none}
+.sc-faq p{margin:8px 0 2px;color:#444;line-height:1.55}
+#scTop{position:fixed;right:16px;bottom:86px;width:48px;height:48px;border:0;border-radius:50%;background:#0d47a1;color:#fff;font-size:22px;box-shadow:0 10px 24px rgba(13,71,161,.35);cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:95}
+#scTop.show{opacity:1;pointer-events:auto}
+#scShare{display:block;margin:18px auto 0;border:0;cursor:pointer}
+section{scroll-margin-top:64px}
+@media(max-width:560px){#scTrust{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script>
+(function(){
+ var bar=document.createElement('div');bar.id='scProgress';document.body.appendChild(bar);
+ var hero=document.querySelector('.hero');
+ var nav=document.createElement('nav');nav.id='scNav';
+ nav.innerHTML='<a href="#services">🛠️ Sevaayein</a><a href="#gallery">📸 Photo</a><a href="#reviews">⭐ Review</a><a href="#visit">📍 Dukaan</a><a href="#scFaq">❓ Sawal</a>';
+ if(hero&&hero.parentNode)hero.parentNode.insertBefore(nav,hero.nextSibling);
+ var trust=document.createElement('div');trust.id='scTrust';
+ trust.innerHTML='<div><b data-n="5.0" data-d="1">0</b><span>Google Rating ⭐</span></div><div><b data-n="20" data-s="+">0</b><span>Khush Grahak Review</span></div><div><b data-n="13" data-s="+">0</b><span>Sevaayein Ek Jagah</span></div><div><b data-n="7">0</b><span>Din Dukaan Khuli</span></div>';
+ nav.parentNode.insertBefore(trust,nav.nextSibling);
+ var counted=false;
+ function count(){if(counted)return;counted=true;trust.querySelectorAll('b').forEach(function(b){var end=parseFloat(b.dataset.n),dec=+(b.dataset.d||0),suf=b.dataset.s||'',t0=performance.now();function step(t){var k=Math.min(1,(t-t0)/1100);b.textContent=(end*k).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(r,o){if(r[0].isIntersecting){count();o.disconnect()}}).observe(trust)}else count();
+ var grid=document.getElementById('serviceGrid');
+ if(grid){var inp=document.createElement('input');inp.id='scSearch';inp.type='search';inp.placeholder='🔍 Seva dhundho — jaise PAN, Aadhaar, Form…';
+  grid.parentNode.insertBefore(inp,grid);
+  inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();Array.prototype.forEach.call(grid.children,function(c){c.style.display=!q||c.textContent.toLowerCase().indexOf(q)>-1?'':'none'})});}
+ document.querySelectorAll('.gal img').forEach(function(im){function ok(){im.classList.add('sc-loaded')}if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',ok)}});
+ var light=document.createElement('div');light.id='scLight';light.innerHTML='<button aria-label="Band karo">✕</button><img alt="Dukaan ki photo">';document.body.appendChild(light);
+ light.addEventListener('click',function(){light.classList.remove('open')});
+ document.querySelectorAll('.gal img').forEach(function(im){im.addEventListener('click',function(){light.querySelector('img').src=im.src;light.classList.add('open')})});
+ var foot=document.querySelector('footer');
+ var faq=document.createElement('section');faq.className='wrap';faq.id='scFaq';
+ faq.innerHTML='<h2 class="sec-title">❓ Aam Sawal</h2><p class="sec-sub">Grahak aksar ye poochte hain</p><div class="sc-faq">'
+ +'<details><summary>Dukaan kab khulti hai?</summary><p>Somvaar se Ravivaar, subah 8:30 baje se raat 8:00 baje tak. Upar website par dukaan khuli hai ya band, ye bhi dikhta hai.</p></details>'
+ +'<details><summary>Kaun-kaun se kaam hote hain?</summary><p>Aadhaar, PAN card, money transfer, AEPS cash nikasi, online form, PM Kisan eKYC, bijli bill, jati-niwas-aay praman patra, voter ID, ration, Ayushman, bima aur print-lamination — sab ek hi jagah.</p></details>'
+ +'<details><summary>Kya kagaz lana hoga?</summary><p>Kaam ke hisab se kagaz alag hota hai. Aane se pehle call ya WhatsApp kar lo, hum bata denge kya-kya lana hai, taaki chakkar na lage.</p></details>'
+ +'<details><summary>Ghar baithe baat ho sakti hai?</summary><p>Haan, upar diye Call ya WhatsApp button se seedha baat karo. Kaam ki jaankari aur samay wahi mil jayega.</p></details></div>'
+ +'<button id="scShare" class="btn btn-wa">📤 Website Dost Ko Bhejo</button>';
+ if(foot&&foot.parentNode)foot.parentNode.insertBefore(faq,foot);
+ document.getElementById('scShare').addEventListener('click',function(){
+  var data={title:'Solution Center CSC Khetko',text:'Solution Center CSC Khetko — sabhi online kaam ek hi jagah. Website dekho:',url:location.href};
+  if(navigator.share)navigator.share(data).catch(function(){});
+  else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){alert('Website ka link copy ho gaya! WhatsApp par chipka kar bhej do.')});
+ });
+ var top=document.createElement('button');top.id='scTop';top.textContent='↑';top.setAttribute('aria-label','Upar jao');document.body.appendChild(top);
+ top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+ var links=nav.querySelectorAll('a'),secs=['services','gallery','reviews','visit','scFaq'].map(function(id){return document.getElementById(id)});
+ function onScroll(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  top.classList.toggle('show',h.scrollTop>500);
+  var cur=-1;secs.forEach(function(sec,i){if(sec&&sec.getBoundingClientRect().top<140)cur=i});
+  links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+ }
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
 </body>
 </html>
