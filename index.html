@@ -71,7 +71,7 @@ header{
 .hbar .logo{width:40px;height:40px;border-radius:50%;border:1.5px solid #cbd5e1;object-fit:cover;background:#fff;flex:0 0 auto}
 .hbrand{min-width:0}
 .hname{font-weight:800;font-size:16px;line-height:1.15;color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hsub{font-size:10.5px;letter-spacing:.7px;color:var(--mut);font-weight:700;display:flex;align-items:center;gap:5px}
+.hsub{font-size:10.5px;letter-spacing:.6px;color:var(--mut);font-weight:700;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .verified-dot{display:inline-flex;align-items:center;gap:3px;background:#e0f2fe;color:#0369a1;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800}
 .hbtns{margin-left:auto;display:flex;gap:8px;align-items:center;flex-shrink:0}
 .btn{
@@ -80,6 +80,7 @@ header{
  padding:10px 18px;font-size:14.5px;transition:transform .15s,background .15s,box-shadow .15s;
 }
 .btn:active{transform:scale(.97)}
+.btn-sm{padding:7px 13px;font-size:13px}
 .btn-call{background:var(--blue2);color:#fff;box-shadow:0 3px 10px rgba(26,115,232,.25)}
 .btn-call:hover{background:#1557b0}
 .btn-wa{background:var(--wa);color:#fff;box-shadow:0 3px 10px rgba(22,163,74,.25)}
@@ -123,6 +124,7 @@ header{
 #scCoverWrap{
  position:relative;width:100%;height:265px;overflow:hidden;
  background:linear-gradient(135deg,#0b3d91,#1a73e8);
+ touch-action:pan-y;
 }
 #scCoverWrap img{
  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
@@ -131,16 +133,20 @@ header{
 #scCoverWrap img.on{opacity:1;animation:scKen 7s ease forwards}
 @keyframes scKen{from{transform:scale(1.01)}to{transform:scale(1.07)}}
 #scCoverWrap::after{
- content:"";position:absolute;inset:auto 0 0 0;height:62%;
- background:linear-gradient(transparent,rgba(15,23,42,.78));pointer-events:none;
+ content:"";position:absolute;inset:auto 0 0 0;height:48%;
+ background:linear-gradient(transparent,rgba(15,23,42,.68));pointer-events:none;
 }
-#scCoverText{
- position:absolute;left:18px;bottom:16px;right:90px;z-index:2;color:#fff;
- text-shadow:0 2px 10px rgba(0,0,0,.55);
+.cover-badge{
+ position:absolute;top:12px;left:12px;z-index:2;
+ background:rgba(15,23,42,.62);backdrop-filter:blur(4px);color:#fff;
+ font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;
 }
-#scCoverText b{display:block;font-size:20px;font-weight:800;line-height:1.2}
-#scCoverText span{font-size:13px;opacity:.95;display:block;margin-top:2px}
-#scDots{position:absolute;right:16px;bottom:18px;z-index:2;display:flex;gap:6px}
+.cover-count{
+ position:absolute;top:12px;right:12px;z-index:2;
+ background:rgba(15,23,42,.62);backdrop-filter:blur(4px);color:#fff;
+ font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;
+}
+#scDots{position:absolute;right:16px;bottom:14px;z-index:2;display:flex;gap:6px}
 #scDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);transition:.25s;cursor:pointer}
 #scDots i.on{background:#fff;transform:scale(1.25)}
 .cover-nav{
@@ -155,11 +161,11 @@ header{
 .hero-body{padding:0 20px 22px;position:relative}
 .logos-row{
  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
- margin-top:-34px;margin-bottom:12px;position:relative;z-index:3;flex-wrap:wrap;
+ margin-top:-38px;margin-bottom:12px;position:relative;z-index:3;flex-wrap:wrap;
 }
 .logos-left{display:flex;align-items:flex-end;gap:12px}
 .shop-logo{
- width:76px;height:76px;border-radius:50%;border:3px solid #fff;
+ width:78px;height:78px;border-radius:50%;border:3px solid #fff;
  object-fit:cover;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.18);
 }
 .csc-badge{
@@ -175,7 +181,7 @@ header{
 
 .hero-body h1{font-size:clamp(22px,4vw,30px);font-weight:800;color:var(--deep);line-height:1.2}
 .hero-meta{
- display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:8px;font-size:14px;
+ display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:14px;
 }
 .rating-pill{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--deep)}
 .stars{color:#f59e0b;letter-spacing:1.5px;font-size:16px}
@@ -201,7 +207,7 @@ header{
 #scNav::-webkit-scrollbar{display:none}
 #scNav a{
  flex:0 0 auto;font-weight:700;font-size:13.5px;color:var(--mut);
- padding:8px 14px;border-radius:999px;transition:.2s;
+ padding:8px 13px;border-radius:999px;transition:.2s;
 }
 #scNav a:hover{color:var(--blue);background:#f1f5f9}
 #scNav a.on{background:var(--blue);color:#fff}
@@ -272,19 +278,37 @@ header{
  background:#f8fafc;border-radius:12px;border:1px dashed #cbd5e1;
 }
 
-/* Quick WhatsApp Inquiry Box */
+/* Quick WhatsApp Inquiry & Print Drop Box */
+.dual-action{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:18px}
 .inq-box{
- margin-top:18px;background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+ background:linear-gradient(135deg,#eff6ff,#f0fdf4);
  border:1px solid #bfdbfe;border-radius:14px;padding:16px;
 }
-.inq-box h3{font-size:16px;font-weight:800;color:var(--deep)}
-.inq-box p{font-size:13px;color:#475569;margin-top:2px}
-.inq-form{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:10px;margin-top:12px}
+.inq-box h3,.print-box h3{font-size:16px;font-weight:800;color:var(--deep)}
+.inq-box p,.print-box p{font-size:13px;color:#475569;margin-top:3px}
+.inq-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
 .inq-form input,.inq-form select{
  width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;
  font-size:14px;background:#fff;font-family:inherit;
 }
-.inq-form button{white-space:nowrap}
+.inq-form .full-span{grid-column:1/-1}
+.print-box{
+ background:linear-gradient(135deg,#fff7ed,#fefce8);
+ border:1px solid #fed7aa;border-radius:14px;padding:16px;
+ display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+}
+
+/* Govt Portals */
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
+.portal-card{
+ display:flex;flex-direction:column;gap:4px;
+ background:#f8fafc;border:1px solid var(--line);border-radius:12px;
+ padding:13px 14px;color:var(--deep);transition:.15s;
+}
+.portal-card:hover{border-color:var(--blue2);background:#eff6ff;transform:translateY(-2px)}
+.portal-card b{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.portal-card span{font-size:12px;color:var(--mut);font-weight:500}
+.portal-ext{font-size:12px;color:var(--blue2)}
 
 /* About & Facility Badges */
 .about-p{color:#334155;font-size:14.5px;line-height:1.7}
@@ -324,7 +348,7 @@ header{
 .rev p{margin-top:6px;font-size:14px;color:#334155;line-height:1.5}
 
 /* Visit & Map */
-.visit-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:start}
+.visit-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start}
 .addr-box{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:16px}
 .addr-line{font-size:15px;font-weight:700;color:var(--deep);line-height:1.55}
 .hrs-badge{
@@ -335,8 +359,8 @@ header{
 #scHours td{padding:7px 4px;border-bottom:1px solid #e2e8f0;color:#475569}
 #scHours td:last-child{text-align:right;font-weight:600}
 #scHours tr.today td{font-weight:800;color:#15803d;background:#f0fdf4}
-#scMap{width:100%;height:300px;border:1px solid var(--line);border-radius:14px;display:block;background:#e2e8f0}
-.visit-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#scMap{width:100%;height:330px;border:1px solid var(--line);border-radius:14px;display:block;background:#e2e8f0}
+.visit-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 
 /* FAQ */
 .sc-faq details{
@@ -347,7 +371,7 @@ header{
 .sc-faq summary::after{content:"+";font-size:18px;color:var(--blue);font-weight:800}
 .sc-faq details[open] summary::after{content:"−"}
 .sc-faq p{margin-top:8px;color:#475569;font-size:14px;line-height:1.6}
-.share-wrap{text-align:center;margin-top:16px}
+.share-wrap{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
 
 footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding:26px 14px 14px;line-height:1.7}
 
@@ -369,7 +393,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
 
 /* Lightbox */
 #scLight{
- position:fixed;inset:0;background:rgba(15,23,42,.9);z-index:130;
+ position:fixed;inset:0;background:rgba(15,23,42,.92);z-index:130;
  display:none;align-items:center;justify-content:center;padding:16px;
 }
 #scLight.open{display:flex}
@@ -382,14 +406,14 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
 #lbPrev{left:14px;top:50%;transform:translateY(-50%)}
 #lbNext{right:14px;top:50%;transform:translateY(-50%)}
 
-/* Modals (Service Details + Admin) */
+/* Modals */
 .modal{
  position:fixed;inset:0;z-index:110;display:none;align-items:flex-end;justify-content:center;
  background:rgba(15,23,42,.62);backdrop-filter:blur(2px);
 }
 .modal.open{display:flex}
 .sheet{
- background:#fff;width:100%;max-width:560px;max-height:90dvh;overflow-y:auto;
+ background:#fff;width:100%;max-width:580px;max-height:90dvh;overflow-y:auto;
  border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));
  animation:up .22s ease;
 }
@@ -417,6 +441,12 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
 .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--blue2);background:#fff}
 .f textarea{resize:vertical;min-height:58px}
 .trow{display:flex;gap:8px}.trow select{flex:1}
+.preset-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.preset-chip{
+ background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:999px;
+ padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;
+}
+.preset-chip:hover{background:#ffedd5}
 .sheet .full-btn{width:100%;justify-content:center;margin-top:14px;padding:13px;font-size:15px}
 .btn-save{background:var(--blue);color:#fff}
 .btn-ghost{background:#f1f5f9;color:var(--deep);border:1px solid var(--line)}
@@ -425,19 +455,20 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
 .pin-input{text-align:center;font-size:24px!important;letter-spacing:8px;font-weight:800}
 .sc-svc-row{display:grid;grid-template-columns:52px 1fr 1fr;gap:7px;margin-top:9px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px}
 .sc-svc-row input{padding:8px;font-size:13.5px}
-.sc-svc-del{grid-column:3;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;font-weight:700;cursor:pointer;padding:8px}
+.sc-svc-actions{grid-column:2/4;display:flex;gap:6px}
+.sc-svc-mv{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:7px 11px;font-weight:800;cursor:pointer;color:var(--deep)}
+.sc-svc-del{flex:1;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;font-weight:700;cursor:pointer;padding:8px}
 
 /* Toast */
 #scToast{
  position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);
  background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:700;
- opacity:0;pointer-events:none;transition:.25s;z-index:140;
+ opacity:0;pointer-events:none;transition:.25s;z-index:140;text-align:center;max-width:90vw;
 }
 #scToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-@media(max-width:740px){
- .visit-grid{grid-template-columns:1fr}
- .inq-form{grid-template-columns:1fr}
+@media(max-width:780px){
+ .visit-grid,.dual-action{grid-template-columns:1fr}
 }
 @media(max-width:560px){
  .hbar .btn-call{display:none}
@@ -446,8 +477,9 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
  #scTrust{grid-template-columns:repeat(2,1fr)}
  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
  .card{padding:13px 11px}
+ .inq-form{grid-template-columns:1fr}
  .sc-svc-row{grid-template-columns:46px 1fr}
- .sc-svc-row .sc-desc,.sc-svc-row .sc-rate,.sc-svc-del{grid-column:2}
+ .sc-svc-row .sc-desc,.sc-svc-row .sc-rate,.sc-svc-actions{grid-column:2}
 }
 @media(prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important}
@@ -477,12 +509,10 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
 <main class="wrap">
  <div class="hero-card">
   <div id="scCoverWrap">
+   <span class="cover-badge">📸 Kendra Ki Asal Photo</span>
+   <span class="cover-count" id="coverCount">1 / 6</span>
    <button class="cover-nav cover-prev" type="button" aria-label="Pichhli photo" onclick="moveCover(-1)">‹</button>
    <button class="cover-nav cover-next" type="button" aria-label="Agli photo" onclick="moveCover(1)">›</button>
-   <div id="scCoverText">
-    <b>Solution Center CSC Khetko</b>
-    <span>Pragya Kendra • Khetko, Jharkhand 829113</span>
-   </div>
    <div id="scDots"></div>
   </div>
 
@@ -508,12 +538,14 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
     <a class="btn btn-call" id="heroCall" href="tel:+918757633135">📞 Call Karein</a>
     <a class="btn btn-wa" id="heroWa" href="https://wa.me/918757633135" target="_blank" rel="noopener">💬 WhatsApp Karein</a>
     <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=Solution+Center+CSC+Khetko+829113" target="_blank" rel="noopener">📍 Rasta Dekhein</a>
+    <button class="btn btn-outline" type="button" onclick="downloadVCard()">📇 Number Save Karein</button>
    </div>
   </div>
  </div>
 
  <nav id="scNav">
   <a href="#services" class="on">Kaam &amp; Rate</a>
+  <a href="#portals">Sarkari Links</a>
   <a href="#about">Jaankari</a>
   <a href="#gallery">Photo</a>
   <a href="#reviews">Raay</a>
@@ -558,15 +590,61 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
   <div class="grid" id="serviceGrid"></div>
   <div id="scNoMatch">Is naam se koi kaam nahi mila. Kripya neeche call ya WhatsApp karke poochh lein.</div>
 
-  <div class="inq-box">
-   <h3>💬 Ghar Baithe Kaam Ki Jaankari Lein</h3>
-   <p>Apna naam aur kaam chunein, seedha WhatsApp par poochh lein ki kitna samay aur kya kagaz lagega:</p>
-   <div class="inq-form">
-    <input id="inqName" type="text" maxlength="50" placeholder="Aapka Naam">
-    <select id="inqSvc"></select>
-    <input id="inqNote" type="text" maxlength="100" placeholder="Kuch aur batana ho (optional)">
-    <button type="button" class="btn btn-wa" onclick="sendInquiry()">WhatsApp Bhejein</button>
+  <div class="dual-action">
+   <div class="inq-box">
+    <h3>💬 Ghar Baithe Kaam Ki Jaankari Lein</h3>
+    <p>Apna naam aur kaam chunein, seedha WhatsApp par poochh lein ki kitna samay aur kya kagaz lagega:</p>
+    <div class="inq-form">
+     <input id="inqName" type="text" maxlength="50" placeholder="Aapka Naam">
+     <select id="inqSvc"></select>
+     <input id="inqNote" class="full-span" type="text" maxlength="100" placeholder="Kuch aur batana ho (optional)">
+     <button type="button" class="btn btn-wa full-span" onclick="sendInquiry()">WhatsApp Par Poochhein</button>
+    </div>
    </div>
+
+   <div class="print-box">
+    <div>
+     <h3>🖨️ Line Me Khade Hone Se Bachein!</h3>
+     <p>Colour print, Xerox, Photo ya Online Form ke liye apna PDF / Photo aane se pehle WhatsApp par bhej dein. Aapka kaam taiyar milega.</p>
+    </div>
+    <a class="btn btn-call" id="printWa" href="#" target="_blank" rel="noopener">📎 Print / Form Ke Kagaz Bhejein</a>
+   </div>
+  </div>
+ </section>
+
+ <!-- Useful Official Portals Section -->
+ <section class="panel-sec" id="portals">
+  <div class="sec-head">
+   <div>
+    <h2 class="sec-title">Upayogi Sarkari Portals</h2>
+    <p class="sec-sub">In official sarkari websites par aap apna status khud check kar sakte hain, ya naye aavedan / sudhaar ke liye hamare kendra par aayein</p>
+   </div>
+  </div>
+  <div class="portal-grid">
+   <a class="portal-card" href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener">
+    <b>🪪 myAadhaar Portal <span class="portal-ext">↗</span></b>
+    <span>Aadhaar status, download aur PVC order</span>
+   </a>
+   <a class="portal-card" href="https://jharsewa.jharkhand.gov.in/" target="_blank" rel="noopener">
+    <b>📜 JharSewa Jharkhand <span class="portal-ext">↗</span></b>
+    <span>Jati, Niwas, Aay praman patra track karein</span>
+   </a>
+   <a class="portal-card" href="https://aahar.jharkhand.gov.in/" target="_blank" rel="noopener">
+    <b>🍚 Aahar Ration Portal <span class="portal-ext">↗</span></b>
+    <span>Jharkhand Ration Card list aur status</span>
+   </a>
+   <a class="portal-card" href="https://pmkisan.gov.in/" target="_blank" rel="noopener">
+    <b>🌾 PM Kisan Portal <span class="portal-ext">↗</span></b>
+    <span>Kisan samman kist aur eKYC status</span>
+   </a>
+   <a class="portal-card" href="https://beneficiary.nha.gov.in/" target="_blank" rel="noopener">
+    <b>🏥 Ayushman Bharat <span class="portal-ext">↗</span></b>
+    <span>Ayushman card list aur download</span>
+   </a>
+   <a class="portal-card" href="https://voters.eci.gov.in/" target="_blank" rel="noopener">
+    <b>🗳️ Voter Service Portal <span class="portal-ext">↗</span></b>
+    <span>Voter list me naam aur e-EPIC download</span>
+   </a>
   </div>
  </section>
 
@@ -609,8 +687,8 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
     </div>
    </div>
    <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Solution+Center+CSC+Khetko+829113">Google Par Sab Dekhein</a>
-    <a class="btn btn-wa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Solution+Center+CSC+Khetko+829113">⭐ Review Dein</a>
+    <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Solution+Center+CSC+Khetko+829113">Google Par Sab Dekhein</a>
+    <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Solution+Center+CSC+Khetko+829113">⭐ Review Dein</a>
    </div>
   </div>
   <div class="rev-grid" id="reviewGrid"></div>
@@ -630,8 +708,9 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
     <div class="hrs-badge" id="hoursBox">🕘 Somvaar – Ravivaar: 8:00 AM – 8:00 PM</div>
     <table id="scHours"></table>
     <div class="visit-btns">
-     <a class="btn btn-call" id="visitCall" href="tel:+918757633135">📞 <span class="phoneText">8757633135</span></a>
-     <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=Solution+Center+CSC+Khetko+829113" target="_blank" rel="noopener">🗺️ Rasta Dekhein</a>
+     <a class="btn btn-call btn-sm" id="visitCall" href="tel:+918757633135">📞 <span class="phoneText">8757633135</span></a>
+     <button class="btn btn-outline btn-sm" type="button" onclick="copyPhone()">📋 Number Copy</button>
+     <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=Solution+Center+CSC+Khetko+829113" target="_blank" rel="noopener">🗺️ Rasta Dekhein</a>
     </div>
    </div>
    <div>
@@ -664,6 +743,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
   </div>
   <div class="share-wrap">
    <button id="scShare" type="button" class="btn btn-wa">🔗 Website Ka Link Share Karein</button>
+   <button type="button" class="btn btn-outline" onclick="downloadVCard()">📇 Contact Save Karein</button>
   </div>
  </section>
 
@@ -743,7 +823,14 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
   <div class="f"><label>Naam ke neeche wali tagline</label>
    <input id="setHeroLine" type="text" maxlength="140"></div>
   <div class="f"><label>Ghoshna (sabse upar wali patti, khali = band)</label>
-   <textarea id="setAnnounce" maxlength="200" placeholder="Jaise: Kal dukaan dopahar 2 baje ke baad khulegi"></textarea></div>
+   <textarea id="setAnnounce" maxlength="200" placeholder="Jaise: Kal dukaan dopahar 2 baje ke baad khulegi"></textarea>
+   <div class="preset-chips">
+    <button type="button" class="preset-chip" onclick="setQuickAnnounce('Aaj dukaan band hai, zaroori kaam ke liye call karein.')">Aaj band hai</button>
+    <button type="button" class="preset-chip" onclick="setQuickAnnounce('Server abhi slow chal raha hai, aane se pehle call kar lein.')">Server slow hai</button>
+    <button type="button" class="preset-chip" onclick="setQuickAnnounce('Aaj dukaan dopahar 2 baje ke baad khulegi.')">Dopahar baad khulega</button>
+    <button type="button" class="preset-chip" onclick="setQuickAnnounce('')">✕ Hatao</button>
+   </div>
+  </div>
   <div class="f"><label>Phone / WhatsApp number (10 ank)</label>
    <input id="setPhone" type="tel" inputmode="numeric" maxlength="10"></div>
   <div class="f"><label>Dukaan khulne ka samay</label>
@@ -758,7 +845,7 @@ footer{text-align:center;color:var(--mut);font-weight:600;font-size:13px;padding
    </div></div>
 
   <div class="f">
-   <label>Service aur unka rate (rate khali chhoda to rate nahi dikhega)</label>
+   <label>Service aur unka rate (upar/neeche kar sakte hain, rate khali = chhup jayega)</label>
    <div id="scSvcList"></div>
    <button type="button" class="btn btn-ghost full-btn" id="scSvcAdd" style="margin-top:10px">+ Nayi Service Jodo</button>
    <p class="note">Rate aise likho jaise: 150 ya Sirf ₹50. Badlaav ke baad Save dabao, phir "Sab Jagah Save Karo" wali file GitHub me daal do.</p>
@@ -829,10 +916,17 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function showToast(msg){
  var t=$('scToast');if(!t)return;
  t.textContent=msg;t.classList.add('show');
- clearTimeout(showToast._t);showToast._t=setTimeout(function(){t.classList.remove('show')},2600);
+ clearTimeout(showToast._t);showToast._t=setTimeout(function(){t.classList.remove('show')},2700);
 }
 
-/* Smart rate formatter: "150" -> "₹150", "10/20" -> "₹10 / ₹20" */
+/* Always calculate current time in India (IST) */
+function getIndiaNow(){
+ try{
+  var s=new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'});
+  return new Date(s);
+ }catch(e){return new Date()}
+}
+
 function formatRate(r){
  r=String(r||'').trim();
  if(!r)return '';
@@ -841,7 +935,6 @@ function formatRate(r){
  return r;
 }
 
-/* Service category & document checklist matching */
 function serviceCat(name){
  var n=String(name||'').toLowerCase();
  if(/aadhaar|pan|jati|niwas|aay|voter|ration|ayushman|kisan/.test(n))return 'id';
@@ -894,14 +987,27 @@ function fmtTime(t){
  var p=String(t).split(':'),h=Number(p[0]);
  return (h%12||12)+':'+p[1]+' '+(h>=12?'PM':'AM');
 }
-function isOpenNow(settings,now){
- var d=now||new Date();
+function toMin(t){var p=String(t).split(':');return Number(p[0])*60+Number(p[1])}
+function shopStatusInfo(settings){
+ var d=getIndiaNow();
  var mins=d.getHours()*60+d.getMinutes();
- function toMin(t){var p=t.split(':');return Number(p[0])*60+Number(p[1])}
  var o=toMin(settings.openTime),c=toMin(settings.closeTime);
- if(o===c)return true;
- if(o<c)return mins>=o&&mins<c;
- return mins>=o||mins<c;
+ if(o===c)return {open:true,rem:0};
+ var open=(o<c)?(mins>=o&&mins<c):(mins>=o||mins<c);
+ var rem=0;
+ if(open){
+  rem=(c>=mins)?(c-mins):(1440-mins+c);
+ }else{
+  rem=(o>=mins)?(o-mins):(1440-mins+o);
+ }
+ return {open:open,rem:rem,day:d.getDay()};
+}
+function fmtRem(m){
+ if(m<=0)return '';
+ var h=Math.floor(m/60),min=m%60;
+ if(h>0&&min>0)return h+' ghante '+min+' min';
+ if(h>0)return h+' ghante';
+ return min+' min';
 }
 
 var currentCat='all';
@@ -917,6 +1023,7 @@ function applySettings(){
  var tel='tel:+91'+s.phone,wa='https://wa.me/91'+s.phone;
  ['headCall','heroCall','visitCall','barCall','svcModalCall'].forEach(function(id){var el=$(id);if(el)el.href=tel});
  ['heroWa','barWa','offerWa'].forEach(function(id){var el=$(id);if(el)el.href=wa});
+ $('printWa').href=wa+'?text='+encodeURIComponent('Namaste Solution Center Khetko, mujhe Print / Form ka kagaz bhejna hai.');
  document.querySelectorAll('.phoneText').forEach(function(el){el.textContent=s.phone});
 
  var openStr=fmtTime(s.openTime),closeStr=fmtTime(s.closeTime);
@@ -924,22 +1031,19 @@ function applySettings(){
  var faqH=$('faqHoursText');
  if(faqH)faqH.textContent='Somvaar se Ravivaar, har din subah '+openStr+' se raat '+closeStr+' tak khuli rehti hai. Upar website par live status bhi dikhta hai.';
 
- var open=isOpenNow(s);
- $('statusDot').className='dot'+(open?'':' closed');
- $('statusPill').className='status'+(open?'':' is-closed');
- $('statusText').textContent=open
-  ?('Abhi Khula Hai • Band hoga '+closeStr)
-  :('Abhi Band Hai • Khulega '+openStr);
+ var st=shopStatusInfo(s);
+ $('statusDot').className='dot'+(st.open?'':' closed');
+ $('statusPill').className='status'+(st.open?'':' is-closed');
+ $('statusText').textContent=st.open
+  ?('Abhi Khula Hai • '+fmtRem(st.rem)+' baaki ('+closeStr+' tak)')
+  :('Abhi Band Hai • Khulega '+openStr+' par');
 
- /* Live weekly hours table */
  var days=['Ravivaar','Somvaar','Mangalvaar','Budhvaar','Guruvaar','Shukravaar','Shanivaar'];
- var order=[1,2,3,4,5,6,0],today=new Date().getDay();
+ var order=[1,2,3,4,5,6,0],today=st.day;
  $('scHours').innerHTML=order.map(function(d){
   return '<tr'+(d===today?' class="today"':'')+'><td>'+days[d]+(d===today?' (Aaj)':'')+'</td><td>'+esc(openStr)+' – '+esc(closeStr)+'</td></tr>';
  }).join('');
 
- /* Ticker text */
- var svcs=s.services||SERVICES;
  var items=[
   'Yahan Train, Flight aur Bus Ticket bhi hota hai',
   'Aadhaar mobile update sirf ₹75',
@@ -966,7 +1070,6 @@ function renderServices(){
    +'</div>';
  }).join('');
 
- /* Populate inquiry dropdown */
  var sel=$('inqSvc');
  if(sel){
   sel.innerHTML=list.map(function(s){return '<option value="'+esc(s[1])+'">'+esc(s[0]+' '+s[1])+'</option>'}).join('')
@@ -1014,6 +1117,24 @@ function sendInquiry(){
  window.open('https://wa.me/91'+s.phone+'?text='+encodeURIComponent(msg),'_blank','noopener');
 }
 
+function downloadVCard(){
+ var s=loadSettings();
+ var vcf='BEGIN:VCARD\nVERSION:3.0\nN:Kumar;Mantu;;;\nFN:Solution Center CSC Khetko (Mantu Kumar)\nORG:Pragya Kendra Khetko\nTEL;TYPE=CELL:+91'+s.phone+'\nADR;TYPE=WORK:;;Khetko;;Jharkhand;829113;India\nEND:VCARD';
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([vcf],{type:'text/vcard'}));
+ a.download='Solution-Center-CSC-Khetko.vcf';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},3000);
+ showToast('Contact file download ho gayi — open karke Save kar lein!');
+}
+
+function copyPhone(){
+ var s=loadSettings();
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(s.phone).then(function(){showToast('Number '+s.phone+' copy ho gaya!')});
+ }else{showToast('Number: '+s.phone)}
+}
+
 /* Gallery & Lightbox */
 var lbIndex=0,liveGallery=[];
 function renderGalleryAndReviews(){
@@ -1044,7 +1165,7 @@ function stepLightbox(dir){
  $('lbImg').src=liveGallery[lbIndex];
 }
 
-/* Hero Cover Slideshow */
+/* Hero Cover Slideshow with Touch Swipe */
 var coverCur=0,coverTimer=null;
 function initCover(){
  var wrap=$('scCoverWrap'),dots=$('scDots');
@@ -1054,28 +1175,37 @@ function initCover(){
   im.loading=i?'lazy':'eager';
   if(i===0)im.className='on';
   im.addEventListener('error',function(){im.remove();showCover(coverCur)});
-  wrap.insertBefore(im,$('scCoverText'));
+  wrap.insertBefore(im,$('scDots'));
  });
  dots.addEventListener('click',function(e){
   if(e.target.dataset.i!=null){showCover(+e.target.dataset.i);playCover()}
  });
  wrap.addEventListener('mouseenter',stopCover);
  wrap.addEventListener('mouseleave',playCover);
+
+ var sx=0;
+ wrap.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;stopCover()},{passive:true});
+ wrap.addEventListener('touchend',function(e){
+  var dx=e.changedTouches[0].clientX-sx;
+  if(Math.abs(dx)>40)moveCover(dx<0?1:-1); else playCover();
+ },{passive:true});
+
  showCover(0);playCover();
 }
 function liveCoverImgs(){return Array.prototype.slice.call($('scCoverWrap').querySelectorAll('img'))}
 function showCover(n){
- var list=liveCoverImgs(),dots=$('scDots');
- if(!list.length){dots.innerHTML='';return}
+ var list=liveCoverImgs(),dots=$('scDots'),cnt=$('coverCount');
+ if(!list.length){dots.innerHTML='';if(cnt)cnt.textContent='';return}
  coverCur=((n%list.length)+list.length)%list.length;
  list.forEach(function(im,i){im.classList.toggle('on',i===coverCur)});
+ if(cnt)cnt.textContent=(coverCur+1)+' / '+list.length;
  dots.innerHTML=list.map(function(_,i){return '<i data-i="'+i+'"'+(i===coverCur?' class="on"':'')+'></i>'}).join('');
 }
 function moveCover(dir){showCover(coverCur+dir);playCover()}
 function playCover(){stopCover();coverTimer=setInterval(function(){showCover(coverCur+1)},4500)}
 function stopCover(){if(coverTimer)clearInterval(coverTimer)}
 
-/* ---- Admin PIN (hash rakha hai, asli PIN nahi) ---- */
+/* ---- Admin PIN ---- */
 function pinHash(pin){
  var h=5381,str='sc-admin:'+String(pin);
  for(var i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;
@@ -1125,13 +1255,26 @@ function readTime(prefix){
  return (H<10?'0':'')+H+':'+m;
 }
 
+function setQuickAnnounce(txt){$('setAnnounce').value=txt}
+
 function makeSvcRow(svc){
  var d=document.createElement('div');d.className='sc-svc-row';
- d.innerHTML='<input class="sc-ic" maxlength="8" title="Nishan"><input class="sc-name" maxlength="60" placeholder="Service ka naam"><input class="sc-desc" maxlength="90" placeholder="Chhoti jaankari"><input class="sc-rate" maxlength="40" placeholder="Rate — jaise 150 ya Sirf ₹50"><button type="button" class="sc-svc-del">Hatao</button>';
+ d.innerHTML='<input class="sc-ic" maxlength="8" title="Nishan">'
+  +'<input class="sc-name" maxlength="60" placeholder="Service ka naam">'
+  +'<input class="sc-desc" maxlength="90" placeholder="Chhoti jaankari">'
+  +'<input class="sc-rate" maxlength="40" placeholder="Rate — jaise 150 ya Sirf ₹50">'
+  +'<div class="sc-svc-actions">'
+  +'<button type="button" class="sc-svc-mv" title="Upar">↑</button>'
+  +'<button type="button" class="sc-svc-mv" title="Neeche">↓</button>'
+  +'<button type="button" class="sc-svc-del">Hatao</button>'
+  +'</div>';
  d.querySelector('.sc-ic').value=svc[0]||'🛠️';
  d.querySelector('.sc-name').value=svc[1]||'';
  d.querySelector('.sc-desc').value=svc[2]||'';
  d.querySelector('.sc-rate').value=svc[3]||'';
+ var mvs=d.querySelectorAll('.sc-svc-mv');
+ mvs[0].addEventListener('click',function(){if(d.previousElementSibling)d.parentNode.insertBefore(d,d.previousElementSibling)});
+ mvs[1].addEventListener('click',function(){if(d.nextElementSibling)d.parentNode.insertBefore(d.nextElementSibling,d)});
  d.querySelector('.sc-svc-del').addEventListener('click',function(){if(confirm('Ye service hata dein?'))d.remove()});
  return d;
 }
@@ -1247,6 +1390,12 @@ function closeModal(id){$(id).classList.remove('open')}
  $('lbPrev').addEventListener('click',function(e){e.stopPropagation();stepLightbox(-1)});
  $('lbNext').addEventListener('click',function(e){e.stopPropagation();stepLightbox(1)});
  $('scLight').addEventListener('click',function(e){if(e.target===$('scLight'))$('scLight').classList.remove('open')});
+ var lbSx=0;
+ $('scLight').addEventListener('touchstart',function(e){lbSx=e.touches[0].clientX},{passive:true});
+ $('scLight').addEventListener('touchend',function(e){
+  var dx=e.changedTouches[0].clientX-lbSx;
+  if(Math.abs(dx)>45)stepLightbox(dx<0?1:-1);
+ },{passive:true});
 
  $('scShare').addEventListener('click',function(){
   var data={title:'Solution Center CSC Khetko',text:'Solution Center CSC Khetko — sabhi online aur sarkari kaam:',url:location.href};
@@ -1274,7 +1423,7 @@ function closeModal(id){$(id).classList.remove('open')}
  });
 
  var navLinks=$('scNav').querySelectorAll('a');
- var secs=['services','about','gallery','reviews','visit','scFaq'].map(function(id){return $(id)});
+ var secs=['services','portals','about','gallery','reviews','visit','scFaq'].map(function(id){return $(id)});
  function onScroll(){
   var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
   $('scProgress').style.width=(max>0?(h.scrollTop/max*100):0)+'%';
